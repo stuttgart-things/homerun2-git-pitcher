@@ -22,7 +22,7 @@ jobs:
     # previews run on. Unset, the comment would carry an address with no
     # domain, and a dead link is worse than no link.
     if: |
-      vars.HOMERUN2_PREVIEW_DOMAIN != '' && (
+      vars.HOMERUN2_PREVIEW_DOMAIN != '' && vars.PREVIEW_ARGOCD_HOST != '' && (
         (github.event.action == 'labeled' && github.event.label.name == 'preview') ||
         (github.event.action == 'reopened' && contains(github.event.pull_request.labels.*.name, 'preview'))
       )
@@ -41,6 +41,9 @@ jobs:
       # ApplicationSets take the same domain from the cluster's clusterbook
       # fqdn annotation (stuttgart-things/argocd platforms/homerun2-pr-preview).
       hostname-domain: ${{ vars.HOMERUN2_PREVIEW_DOMAIN }}
+      # The Argo CD host is an org variable too (PREVIEW_ARGOCD_HOST), so no
+      # hostname is committed here; unset, the job is skipped, not a broken link.
+      argocd-base-url: ${{ vars.PREVIEW_ARGOCD_HOST }}
       namespace-prefix: homerun2-git-pitcher-pr
       # git-pitcher exposes only /health and /metrics; the actual review
       # surface is the co-tenanted core-catcher dashboard. See #25.
