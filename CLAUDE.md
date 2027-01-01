@@ -13,7 +13,7 @@ homerun2-git-pitcher — Active GitHub repository watcher for homerun2 — polls
 
 
 - **Build**: ko (`.ko.yaml`), no Dockerfile
-- **CI**: Dagger modules (`dagger/main.go`), Taskfile
+- **CI**: Dagger modules (`.dagger/homerun2-git-pitcher/main.go`), Taskfile
 - **Infra**: GitHub Actions, semantic-release, renovate
 
 ## Git Workflow
