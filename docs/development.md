@@ -25,7 +25,7 @@
 │       ├── dedup.go           # Event deduplication store
 │       ├── ratelimit.go       # Rate limit monitor + backoff
 │       └── bridge.go          # Watcher → Pitcher bridge
-├── dagger/                    # Dagger CI module (lint, build, test, scan)
+├── .dagger/homerun2-git-pitcher/ # Dagger CI module (lint, build, test, scan)
 ├── tests/
 │   └── watch-profile.yaml    # Example watch configuration
 └── .ko.yaml                   # ko build configuration

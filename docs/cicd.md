@@ -27,11 +27,11 @@ task trigger-release
 
 ## Dagger module
 
-The Dagger module at `dagger/main.go` provides these functions:
+The Dagger module at `.dagger/homerun2-git-pitcher/main.go` provides these functions:
 
 | Function | Description |
 |----------|-------------|
-| `lint` | Run golangci-lint (excludes dagger/ directory) |
+| `lint` | Run golangci-lint (excludes the Dagger module) |
 | `build` | Compile Go binary |
 | `build-image` | Build container image with ko, optional push |
 | `scan-image` | Trivy vulnerability scan |
